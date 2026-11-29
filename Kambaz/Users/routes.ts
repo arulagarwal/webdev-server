@@ -1,4 +1,5 @@
 import UsersDao from "./dao";
+const SIGNUP_ROLES = ["STUDENT", "FACULTY"];
 export default function UserRoutes(app) {
   const dao = UsersDao();
   const signin = async (req, res) => {
@@ -13,12 +14,15 @@ export default function UserRoutes(app) {
   };
 
   const signup = async (req, res) => {
-    const user = await dao.findUserByUsername(req.body.username);
+    const body = req.body ?? {};
+    const user = await dao.findUserByUsername(body.username);
     if (user) {
       res.status(400).json({ message: "Username already taken" });
       return;
     }
-    const currentUser = await dao.createUser(req.body);
+    const role = SIGNUP_ROLES.includes(body.role) ? body.role : "STUDENT";
+    const created = await dao.createUser({ ...body, role });
+    const { password, ...currentUser } = created.toObject();
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
   };
