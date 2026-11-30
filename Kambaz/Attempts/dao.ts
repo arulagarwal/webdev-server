@@ -17,6 +17,7 @@ export default function AttemptsDao() {
   async function findLatestAttemptsForCourse(courseId, userId) {
     const attempts = await model
       .find({ course: courseId, user: userId })
+      .select("quiz attempt score total createdAt")
       .sort({ attempt: -1 })
       .lean();
     const latest = new Map();
