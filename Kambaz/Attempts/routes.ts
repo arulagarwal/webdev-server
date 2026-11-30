@@ -47,14 +47,14 @@ const readAnswers = (body) => {
   if (!Array.isArray(answers)) {
     return null;
   }
-  const list = [];
+  const latest = new Map();
   for (const entry of answers) {
     if (!entry || typeof entry.question !== "string") {
       return null;
     }
-    list.push({ question: entry.question, answer: String(entry.answer ?? "") });
+    latest.set(entry.question, String(entry.answer ?? ""));
   }
-  return list;
+  return [...latest].map(([question, answer]) => ({ question, answer }));
 };
 const forStudent = (attempt) => ({
   ...attempt,
