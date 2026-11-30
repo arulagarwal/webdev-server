@@ -1,4 +1,5 @@
 import QuizzesDao, { withTotals, toSummary } from "./dao";
+import AttemptsDao from "../Attempts/dao";
 import {
   requireUser,
   requireMember,
@@ -31,6 +32,7 @@ const DATE_FIELDS = ["dueDate", "availableDate", "untilDate"];
 
 export default function QuizRoutes(app) {
   const dao = QuizzesDao();
+  const attemptsDao = AttemptsDao();
 
   const loadQuiz = async (req, res, guard) => {
     if (!requireUser(req, res)) {
@@ -118,6 +120,7 @@ export default function QuizRoutes(app) {
       return;
     }
     await dao.deleteQuiz(req.params.qid);
+    await attemptsDao.deleteAttemptsForQuiz(req.params.qid);
     res.sendStatus(200);
   };
 
