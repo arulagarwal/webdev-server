@@ -4,6 +4,9 @@ export default function AssignmentsDao() {
   function findAssignmentsForCourse(courseId) {
     return model.find({ course: courseId });
   }
+  function findAssignmentById(assignmentId) {
+    return model.findById(assignmentId);
+  }
   function createAssignment(assignment) {
     const newAssignment = { ...assignment, _id: uuidv4() };
     return model.create(newAssignment);
@@ -16,6 +19,7 @@ export default function AssignmentsDao() {
   }
   return {
     findAssignmentsForCourse,
+    findAssignmentById,
     createAssignment,
     updateAssignment,
     deleteAssignment,

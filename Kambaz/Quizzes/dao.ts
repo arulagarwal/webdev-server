@@ -47,6 +47,9 @@ export default function QuizzesDao() {
   function deleteQuiz(quizId) {
     return model.deleteOne({ _id: quizId });
   }
+  function deleteQuizzesForCourse(courseId) {
+    return model.deleteMany({ course: courseId });
+  }
   return {
     findQuizzesForCourse,
     findPublishedQuizzesForCourse,
@@ -54,5 +57,6 @@ export default function QuizzesDao() {
     createQuiz,
     updateQuiz,
     deleteQuiz,
+    deleteQuizzesForCourse,
   };
 }
