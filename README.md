@@ -117,10 +117,10 @@ The Node and Express API behind Kambaz, the course's learning management system,
 
 | Method | Path | Who | What |
 |---|---|---|---|
-| POST | `/api/quizzes/:qid/start` | member | for students, checks the gates (published, open, attempts left, access code); returns the questions without the answer key, and the attempt number |
-| POST | `/api/quizzes/:qid/attempts` | student member | checks the gates again, grades the answers, stores the attempt, and returns it (201). A repeated attempt number gets 409 |
+| POST | `/api/quizzes/:qid/start` | member | for students, first records an attempt whose time ran out as submitted with no answers, then checks the gates (published, open, attempts left, access code). It resumes the student's attempt in progress, or saves a new one as in progress with its deadline (none without a time limit), so a reload or another browser keeps the same clock. Returns the questions without the answer key, the attempt number and the deadline. Faculty get the same for Preview, with nothing stored |
+| POST | `/api/quizzes/:qid/attempts` | student member | finishes the attempt in progress with the sent number (409 if there isn't one), checks the gates again, grades the answers, and returns the stored attempt (201). More than 30 seconds after the deadline, it records the attempt with no answers and answers 403 with `reason` `TIME_UP` |
 | POST | `/api/quizzes/:qid/preview` | faculty member | grades the answers without storing anything |
-| GET | `/api/quizzes/:qid/attempts/latest` | member | your last attempt, the attempts used and allowed, whether you can start, and the correct answers when the quiz allows it |
+| GET | `/api/quizzes/:qid/attempts/latest` | member | first records an attempt whose time ran out, then your last submitted attempt, the attempts used and allowed, whether you can start, and the correct answers when the quiz allows it |
 | GET | `/api/courses/:cid/attempts/latest` | member | your last score on each quiz in the course |
 
 **Other:** `GET /hello`, `GET /api/lab6/status`, and the Lab 5 and Lab 6 routes from the course labs.
