@@ -49,6 +49,7 @@ const deadlineFor = (quiz, now) =>
 const isExpired = (attempt, now) =>
   Boolean(attempt.deadline) &&
   now.getTime() > new Date(attempt.deadline).getTime() + GRACE_MS;
+const submittedTime = (attempt) => attempt.submittedAt ?? attempt.createdAt;
 const readAnswers = (body) => {
   const answers = body?.answers;
   if (!Array.isArray(answers)) {
@@ -65,6 +66,7 @@ const readAnswers = (body) => {
 };
 const forStudent = (attempt) => ({
   ...attempt,
+  createdAt: submittedTime(attempt),
   questions: toStudentQuestions(attempt.questions ?? [], false),
 });
 export default function AttemptRoutes(app) {
@@ -277,12 +279,12 @@ export default function AttemptRoutes(app) {
     }
     const latest = await dao.findLatestAttemptsForCourse(req.params.cid, user._id);
     res.json(
-      latest.map(({ quiz, attempt, score, total, createdAt }) => ({
-        quiz,
-        attempt,
-        score,
-        total,
-        createdAt,
+      latest.map((attempt) => ({
+        quiz: attempt.quiz,
+        attempt: attempt.attempt,
+        score: attempt.score,
+        total: attempt.total,
+        createdAt: submittedTime(attempt),
       }))
     );
   };

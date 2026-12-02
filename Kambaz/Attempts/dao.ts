@@ -30,6 +30,7 @@ export default function AttemptsDao() {
             score: graded.score,
             total: graded.total,
             status: "SUBMITTED",
+            submittedAt: new Date(),
           },
         },
         { returnDocument: "after" }
@@ -48,7 +49,7 @@ export default function AttemptsDao() {
   async function findLatestAttemptsForCourse(courseId, userId) {
     const attempts = await model
       .find({ course: courseId, user: userId, ...SUBMITTED })
-      .select("quiz attempt score total createdAt")
+      .select("quiz attempt score total createdAt submittedAt")
       .sort({ attempt: -1 })
       .lean();
     const latest = new Map();

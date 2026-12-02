@@ -25,6 +25,7 @@ const attemptSchema = new mongoose.Schema(
     status: { type: String, enum: ATTEMPT_STATUSES, default: "SUBMITTED" },
     startedAt: { type: Date, default: null },
     deadline: { type: Date, default: null },
+    submittedAt: { type: Date, default: null },
     questions: { type: [mongoose.Schema.Types.Mixed], default: [] },
     answers: { type: [answerSchema], default: [] },
     results: { type: [resultSchema], default: [] },
