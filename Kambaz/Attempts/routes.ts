@@ -44,13 +44,14 @@ const sendGate = (res, reason) => {
 };
 const accessCodeOk = (quiz, body) =>
   !quiz.accessCode || (body?.accessCode ?? "") === quiz.accessCode;
+const previewDeadline = (quiz, now) =>
+  quiz.timeLimit > 0 ? new Date(now.getTime() + quiz.timeLimit * 60 * 1000) : null;
 const deadlineFor = (quiz, now) => {
-  if (!(quiz.timeLimit > 0)) {
-    return null;
+  const byLimit = previewDeadline(quiz, now);
+  if (!byLimit || !quiz.untilDate) {
+    return byLimit;
   }
-  const byLimit = now.getTime() + quiz.timeLimit * 60 * 1000;
-  const until = quiz.untilDate ? new Date(quiz.untilDate).getTime() : Infinity;
-  return new Date(Math.min(byLimit, until));
+  return new Date(Math.min(byLimit.getTime(), new Date(quiz.untilDate).getTime()));
 };
 const isExpired = (attempt, now) =>
   Boolean(attempt.deadline) &&
@@ -125,7 +126,7 @@ export default function AttemptRoutes(app) {
       res.json({
         quiz: toSummary(quiz, true),
         attempt: 1,
-        deadline: deadlineFor(quiz, now),
+        deadline: previewDeadline(quiz, now),
         questions: toStudentQuestions(quiz.questions ?? [], quiz.shuffleAnswers),
       });
       return;
