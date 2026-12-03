@@ -44,11 +44,25 @@ const sendGate = (res, reason) => {
 };
 const accessCodeOk = (quiz, body) =>
   !quiz.accessCode || (body?.accessCode ?? "") === quiz.accessCode;
-const deadlineFor = (quiz, now) =>
-  quiz.timeLimit > 0 ? new Date(now.getTime() + quiz.timeLimit * 60 * 1000) : null;
+const deadlineFor = (quiz, now) => {
+  if (!(quiz.timeLimit > 0)) {
+    return null;
+  }
+  const byLimit = now.getTime() + quiz.timeLimit * 60 * 1000;
+  const until = quiz.untilDate ? new Date(quiz.untilDate).getTime() : Infinity;
+  return new Date(Math.min(byLimit, until));
+};
 const isExpired = (attempt, now) =>
   Boolean(attempt.deadline) &&
   now.getTime() > new Date(attempt.deadline).getTime() + GRACE_MS;
+const closedButInGrace = (quiz, attempt, now) => {
+  if (!quiz.untilDate) {
+    return false;
+  }
+  const until = new Date(quiz.untilDate).getTime();
+  const started = attempt.startedAt ? new Date(attempt.startedAt).getTime() : 0;
+  return started < until && now.getTime() <= until + GRACE_MS;
+};
 const submittedTime = (attempt) => attempt.submittedAt ?? attempt.createdAt;
 const readAnswers = (body) => {
   const answers = body?.answers;
@@ -191,7 +205,7 @@ export default function AttemptRoutes(app) {
     }
     const attemptsUsed = await dao.countSubmittedAttempts(quiz._id, user._id);
     const reason = gateReason(quiz, attemptsUsed, now);
-    if (reason) {
+    if (reason && !(reason === "CLOSED" && closedButInGrace(quiz, inProgress, now))) {
       sendGate(res, reason);
       return;
     }
