@@ -7,6 +7,7 @@ import {
   toStudentQuestions,
   canShowCorrectAnswers,
 } from "./grade";
+const GRACE_MS = 30 * 1000;
 const GATE_MESSAGES = {
   NOT_PUBLISHED: "This quiz isn't published yet",
   NOT_OPEN_YET: "This quiz isn't available yet",
@@ -14,6 +15,7 @@ const GATE_MESSAGES = {
   NO_ATTEMPTS_LEFT: "You have no attempts left for this quiz",
   NO_QUESTIONS: "This quiz has no questions",
   WRONG_ACCESS_CODE: "The access code is incorrect",
+  TIME_UP: "Time is up for this attempt",
 };
 const attemptsAllowedFor = (quiz) =>
   quiz.multipleAttempts ? quiz.howManyAttempts : 1;
@@ -42,6 +44,26 @@ const sendGate = (res, reason) => {
 };
 const accessCodeOk = (quiz, body) =>
   !quiz.accessCode || (body?.accessCode ?? "") === quiz.accessCode;
+const deadlineFor = (quiz, now) => {
+  if (!(quiz.timeLimit > 0)) {
+    return null;
+  }
+  const byLimit = now.getTime() + quiz.timeLimit * 60 * 1000;
+  const until = quiz.untilDate ? new Date(quiz.untilDate).getTime() : Infinity;
+  return new Date(Math.min(byLimit, until));
+};
+const isExpired = (attempt, now) =>
+  Boolean(attempt.deadline) &&
+  now.getTime() > new Date(attempt.deadline).getTime() + GRACE_MS;
+const closedButInGrace = (quiz, attempt, now) => {
+  if (!quiz.untilDate) {
+    return false;
+  }
+  const until = new Date(quiz.untilDate).getTime();
+  const started = attempt.startedAt ? new Date(attempt.startedAt).getTime() : 0;
+  return started < until && now.getTime() <= until + GRACE_MS;
+};
+const submittedTime = (attempt) => attempt.submittedAt ?? attempt.createdAt;
 const readAnswers = (body) => {
   const answers = body?.answers;
   if (!Array.isArray(answers)) {
@@ -58,6 +80,7 @@ const readAnswers = (body) => {
 };
 const forStudent = (attempt) => ({
   ...attempt,
+  createdAt: submittedTime(attempt),
   questions: toStudentQuestions(attempt.questions ?? [], false),
 });
 export default function AttemptRoutes(app) {
@@ -78,31 +101,73 @@ export default function AttemptRoutes(app) {
     }
     return { quiz, user };
   };
+  const finalizeAbandoned = (attempt) =>
+    dao.finalizeAttempt(attempt._id, {
+      answers: [],
+      ...gradeAnswers(attempt.questions ?? [], []),
+    });
+  const settleExpired = async (quizId, userId, now) => {
+    const inProgress = await dao.findInProgress(quizId, userId);
+    if (inProgress && isExpired(inProgress, now)) {
+      await finalizeAbandoned(inProgress);
+      return null;
+    }
+    return inProgress;
+  };
   const startQuiz = async (req, res) => {
     const loaded = await loadQuiz(req, res);
     if (!loaded) {
       return;
     }
     const { quiz, user } = loaded;
-    const faculty = isFaculty(user);
-    const attemptsUsed = faculty
-      ? 0
-      : await dao.countAttempts(quiz._id, user._id);
-    if (!faculty) {
-      const reason = gateReason(quiz, attemptsUsed);
-      if (reason) {
-        sendGate(res, reason);
-        return;
-      }
-      if (!accessCodeOk(quiz, req.body)) {
-        sendGate(res, "WRONG_ACCESS_CODE");
-        return;
+    const now = new Date();
+    if (isFaculty(user)) {
+      res.json({
+        quiz: toSummary(quiz, true),
+        attempt: 1,
+        deadline: deadlineFor(quiz, now),
+        questions: toStudentQuestions(quiz.questions ?? [], quiz.shuffleAnswers),
+      });
+      return;
+    }
+    let inProgress = await settleExpired(quiz._id, user._id, now);
+    const attemptsUsed = await dao.countSubmittedAttempts(quiz._id, user._id);
+    const reason = gateReason(quiz, attemptsUsed, now);
+    if (reason) {
+      sendGate(res, reason);
+      return;
+    }
+    if (!accessCodeOk(quiz, req.body)) {
+      sendGate(res, "WRONG_ACCESS_CODE");
+      return;
+    }
+    if (!inProgress) {
+      try {
+        inProgress = await dao.createInProgress({
+          quiz: quiz._id,
+          course: quiz.course,
+          user: user._id,
+          attempt: attemptsUsed + 1,
+          questions: quiz.questions ?? [],
+          startedAt: now,
+          deadline: deadlineFor(quiz, now),
+        });
+      } catch (error) {
+        if (error?.code !== 11000) {
+          throw error;
+        }
+        inProgress = await dao.findInProgress(quiz._id, user._id);
+        if (!inProgress) {
+          res.status(409).json({ message: "This attempt was just started or submitted" });
+          return;
+        }
       }
     }
     res.json({
-      quiz: toSummary(quiz, faculty),
-      attempt: attemptsUsed + 1,
-      questions: toStudentQuestions(quiz.questions ?? [], quiz.shuffleAnswers),
+      quiz: toSummary(quiz, false),
+      attempt: inProgress.attempt,
+      deadline: inProgress.deadline,
+      questions: toStudentQuestions(inProgress.questions ?? [], quiz.shuffleAnswers),
     });
   };
   const submitAttempt = async (req, res) => {
@@ -125,15 +190,22 @@ export default function AttemptRoutes(app) {
       });
       return;
     }
-    const attemptsUsed = await dao.countAttempts(quiz._id, user._id);
-    if (attempt !== attemptsUsed + 1) {
+    const now = new Date();
+    const inProgress = await dao.findInProgress(quiz._id, user._id);
+    if (!inProgress || inProgress.attempt !== attempt) {
       res
         .status(409)
         .json({ message: "This attempt was already submitted or is out of date" });
       return;
     }
-    const reason = gateReason(quiz, attemptsUsed);
-    if (reason) {
+    if (isExpired(inProgress, now)) {
+      await finalizeAbandoned(inProgress);
+      sendGate(res, "TIME_UP");
+      return;
+    }
+    const attemptsUsed = await dao.countSubmittedAttempts(quiz._id, user._id);
+    const reason = gateReason(quiz, attemptsUsed, now);
+    if (reason && !(reason === "CLOSED" && closedButInGrace(quiz, inProgress, now))) {
       sendGate(res, reason);
       return;
     }
@@ -141,31 +213,20 @@ export default function AttemptRoutes(app) {
       sendGate(res, "WRONG_ACCESS_CODE");
       return;
     }
-    const questionIds = new Set(quiz.questions.map((question) => question._id));
+    const questions = inProgress.questions ?? [];
+    const questionIds = new Set(questions.map((question) => question._id));
     const kept = answers.filter((entry) => questionIds.has(entry.question));
-    const { results, score, total } = gradeAnswers(quiz.questions, kept);
-    try {
-      const created = await dao.createAttempt({
-        quiz: quiz._id,
-        course: quiz.course,
-        user: user._id,
-        attempt,
-        questions: quiz.questions,
-        answers: kept,
-        results,
-        score,
-        total,
-      });
-      res.status(201).json(forStudent(created));
-    } catch (error) {
-      if (error?.code === 11000) {
-        res
-          .status(409)
-          .json({ message: "This attempt was already submitted or is out of date" });
-        return;
-      }
-      throw error;
+    const saved = await dao.finalizeAttempt(inProgress._id, {
+      answers: kept,
+      ...gradeAnswers(questions, kept),
+    });
+    if (!saved) {
+      res
+        .status(409)
+        .json({ message: "This attempt was already submitted or is out of date" });
+      return;
     }
+    res.status(201).json(forStudent(saved));
   };
   const previewQuiz = async (req, res) => {
     const loaded = await loadQuiz(req, res);
@@ -206,11 +267,13 @@ export default function AttemptRoutes(app) {
       });
       return;
     }
+    const now = new Date();
+    await settleExpired(quiz._id, user._id, now);
     const [latest, attemptsUsed] = await Promise.all([
       dao.findLatestAttempt(quiz._id, user._id),
-      dao.countAttempts(quiz._id, user._id),
+      dao.countSubmittedAttempts(quiz._id, user._id),
     ]);
-    const reason = gateReason(quiz, attemptsUsed);
+    const reason = gateReason(quiz, attemptsUsed, now);
     res.json({
       attempt: latest ? forStudent(latest) : null,
       attemptsUsed,
@@ -230,12 +293,12 @@ export default function AttemptRoutes(app) {
     }
     const latest = await dao.findLatestAttemptsForCourse(req.params.cid, user._id);
     res.json(
-      latest.map(({ quiz, attempt, score, total, createdAt }) => ({
-        quiz,
-        attempt,
-        score,
-        total,
-        createdAt,
+      latest.map((attempt) => ({
+        quiz: attempt.quiz,
+        attempt: attempt.attempt,
+        score: attempt.score,
+        total: attempt.total,
+        createdAt: submittedTime(attempt),
       }))
     );
   };
