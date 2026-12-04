@@ -27,7 +27,7 @@ The Node and Express API behind Kambaz, the course's learning management system,
    ```bash
    for c in users courses modules assignments enrollments quizzes quizAttempts; do mongoimport --uri "mongodb://127.0.0.1:27017/kambaz-project" --collection "$c" --file "Kambaz/Database/$c.json" --jsonArray --maintainInsertionOrder; done
    ```
-5. Start the server with `npm run dev`, which restarts on changes, or `npm start`. It listens on port 4000. `GET /hello` answers, and `GET /api/lab6/status` names the database it's using.
+5. Start the server with `npm run dev`, which restarts on changes, or `npm start`. It listens on port 4000. `GET /hello` answers, and `GET /lab6/status` names the database it's using.
 6. Run the client from its repo with `NEXT_PUBLIC_HTTP_SERVER=http://localhost:4000`, and open `http://localhost:3000`.
 
 **Demo accounts:** any user in `Kambaz/Database/users.json`. `nick_fury` is faculty in RS101 and RS103, and `iron_man` is a student in RS101, where the demo quizzes cover every state: closed, open, open with an access code, not open yet, and unpublished. `iron_man` already has a score on the closed one.
@@ -123,4 +123,4 @@ The Node and Express API behind Kambaz, the course's learning management system,
 | GET | `/api/quizzes/:qid/attempts/latest` | member | first records an attempt whose time ran out, then your last submitted attempt, the attempts used and allowed, whether you can start, and the correct answers when the quiz allows it |
 | GET | `/api/courses/:cid/attempts/latest` | member | your last score on each quiz in the course |
 
-**Other:** `GET /hello`, `GET /api/lab6/status`, and the Lab 5 and Lab 6 routes from the course labs.
+**Other:** `GET /hello`, `GET /lab6/status`, and the Lab 5 and Lab 6 routes from the course labs.
