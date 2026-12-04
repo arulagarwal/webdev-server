@@ -30,9 +30,9 @@ export default function TodoRoutes(app) {
     await dao.deleteTodo(req.params.id);
     res.sendStatus(200);
   };
-  app.get("/api/lab6/todos", findTodos);
-  app.get("/api/lab6/todos/:id", findTodoById);
-  app.post("/api/lab6/todos", createTodo);
-  app.put("/api/lab6/todos/:id", updateTodo);
-  app.delete("/api/lab6/todos/:id", deleteTodo);
+  app.get("/lab6/todos", findTodos);
+  app.get("/lab6/todos/:id", findTodoById);
+  app.post("/lab6/todos", createTodo);
+  app.put("/lab6/todos/:id", updateTodo);
+  app.delete("/lab6/todos/:id", deleteTodo);
 }

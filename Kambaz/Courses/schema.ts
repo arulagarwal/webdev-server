@@ -6,10 +6,9 @@ const courseSchema = new mongoose.Schema({
   credits: Number,
   description: String,
   image: String,
-  startDate: String,
-  endDate: String,
+  startDate: Date,
+  endDate: Date,
   department: String,
-  term: String,
 },
 { collection: "courses" });
 export default courseSchema;

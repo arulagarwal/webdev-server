@@ -37,18 +37,18 @@ export default function UserRoutes(app) {
   const signin = async (req, res) => {
     const { username, password } = req.body;
     const currentUser = await dao.findUserByCredentials(username, password);
-    if (currentUser) {
-      req.session["currentUser"] = currentUser;
-      res.json(currentUser);
-    } else {
+    if (!currentUser) {
       res.status(401).json({ message: "Unable to login. Try again later." });
+      return;
     }
+    req.session["currentUser"] = currentUser;
+    res.json(currentUser);
   };
 
   const signup = async (req, res) => {
     const body = req.body ?? {};
-    const user = await dao.findUserByUsername(body.username);
-    if (user) {
+    const existing = await dao.findUserByUsername(body.username);
+    if (existing) {
       res.status(400).json({ message: "Username already taken" });
       return;
     }

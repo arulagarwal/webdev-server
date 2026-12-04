@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import TodoRoutes from "./Todos/routes";
 export default function Lab6(app) {
-  app.get("/api/lab6/status", (req, res) => {
+  app.get("/lab6/status", (req, res) => {
     const connected = mongoose.connection.readyState === 1;
     res.json({
       mongo: connected,
