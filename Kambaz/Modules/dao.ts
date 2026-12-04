@@ -1,5 +1,5 @@
-import { v4 as uuidv4 } from "uuid";
 import model from "./model";
+import { v4 as uuidv4 } from "uuid";
 export default function ModulesDao() {
   function findModulesForCourse(courseId) {
     return model.find({ course: courseId });
@@ -14,5 +14,8 @@ export default function ModulesDao() {
   function updateModule(moduleId, moduleUpdates) {
     return model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
   }
-  return { findModulesForCourse, createModule, deleteModule, updateModule };
+  return {
+    findModulesForCourse, createModule,
+    deleteModule, updateModule,
+  };
 }
