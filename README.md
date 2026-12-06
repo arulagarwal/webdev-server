@@ -61,7 +61,7 @@ The Node and Express API behind Kambaz, the course's learning management system,
 - **Faculty** means FACULTY, TA or ADMIN.
 - **Member** means enrolled in the course; an ADMIN always counts.
 - A route that needs a session answers 401 without one, and 403 when the caller may not do it.
-- Errors are `{ message }`, with status 400, 401, 403, 404 or 409. Quiz gate errors add a `reason`.
+- Errors are `{ message }`, with status 400, 401, 403, 404 or 409. Quiz gate errors add a `reason`. Three signed-out cases kept from the book answer a bare 401 instead: the profile, and the course and enrollment routes called with `current` as the user id.
 
 **Users**
 
