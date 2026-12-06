@@ -1,0 +1,105 @@
+[
+  {
+    "_id": "QA1",
+    "quiz": "Q101",
+    "course": "RS101",
+    "user": "123",
+    "attempt": 1,
+    "questions": [
+      {
+        "_id": "Q101-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Newton's Third Law",
+        "points": 5,
+        "question": "<p>Which law explains why a rocket moves forward when its engine pushes exhaust backward?</p>",
+        "choices": [
+          {
+            "_id": "Q101-1-a",
+            "text": "Newton's first law",
+            "correct": false
+          },
+          {
+            "_id": "Q101-1-b",
+            "text": "Newton's second law",
+            "correct": false
+          },
+          {
+            "_id": "Q101-1-c",
+            "text": "Newton's third law",
+            "correct": true
+          },
+          {
+            "_id": "Q101-1-d",
+            "text": "The law of universal gravitation",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q101-2",
+        "type": "TRUE_FALSE",
+        "title": "Thrust in a Vacuum",
+        "points": 5,
+        "question": "<p>A rocket engine needs air to push against, so it can't produce thrust in the vacuum of space.</p>",
+        "choices": [],
+        "correctAnswer": false,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q101-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Oxidizer",
+        "points": 5,
+        "question": "<p>Liquid oxygen is the ________ in many liquid-fuel rocket engines.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "oxidizer",
+          "oxidiser",
+          "oxidant"
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "question": "Q101-1",
+        "answer": "Q101-1-c"
+      },
+      {
+        "question": "Q101-2",
+        "answer": "true"
+      },
+      {
+        "question": "Q101-3",
+        "answer": "Oxidizer"
+      }
+    ],
+    "results": [
+      {
+        "question": "Q101-1",
+        "correct": true,
+        "points": 5
+      },
+      {
+        "question": "Q101-2",
+        "correct": false,
+        "points": 0
+      },
+      {
+        "question": "Q101-3",
+        "correct": true,
+        "points": 5
+      }
+    ],
+    "score": 10,
+    "total": 15,
+    "createdAt": {
+      "$date": "2026-11-18T20:42:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-18T20:42:00Z"
+    }
+  }
+]

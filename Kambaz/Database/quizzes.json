@@ -1,0 +1,636 @@
+[
+  {
+    "_id": "Q101",
+    "course": "RS101",
+    "title": "Rocket Propulsion Basics",
+    "description": "<p>A short check on how rockets make thrust: Newton's third law, why rockets work in a vacuum, and what the oxidizer does.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": "IMMEDIATELY",
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": {
+      "$date": "2026-12-01T04:59:00Z"
+    },
+    "availableDate": {
+      "$date": "2026-11-02T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2026-12-01T04:59:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q101-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Newton's Third Law",
+        "points": 5,
+        "question": "<p>Which law explains why a rocket moves forward when its engine pushes exhaust backward?</p>",
+        "choices": [
+          {
+            "_id": "Q101-1-a",
+            "text": "Newton's first law",
+            "correct": false
+          },
+          {
+            "_id": "Q101-1-b",
+            "text": "Newton's second law",
+            "correct": false
+          },
+          {
+            "_id": "Q101-1-c",
+            "text": "Newton's third law",
+            "correct": true
+          },
+          {
+            "_id": "Q101-1-d",
+            "text": "The law of universal gravitation",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q101-2",
+        "type": "TRUE_FALSE",
+        "title": "Thrust in a Vacuum",
+        "points": 5,
+        "question": "<p>A rocket engine needs air to push against, so it can't produce thrust in the vacuum of space.</p>",
+        "choices": [],
+        "correctAnswer": false,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q101-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Oxidizer",
+        "points": 5,
+        "question": "<p>Liquid oxygen is the ________ in many liquid-fuel rocket engines.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "oxidizer",
+          "oxidiser",
+          "oxidant"
+        ]
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-28T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-01T18:30:00Z"
+    }
+  },
+  {
+    "_id": "Q102",
+    "course": "RS101",
+    "title": "Thrust and Specific Impulse",
+    "description": "<p>Practice with the thrust equation and specific impulse. You have <strong>3 attempts</strong>, and your last attempt counts.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": true,
+    "timeLimit": 30,
+    "multipleAttempts": true,
+    "howManyAttempts": 3,
+    "showCorrectAnswers": "AFTER_DUE_DATE",
+    "accessCode": "",
+    "oneQuestionAtATime": false,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "availableDate": {
+      "$date": "2026-11-16T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q102-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Specific Impulse Units",
+        "points": 4,
+        "question": "<p>Specific impulse is most often reported in which unit?</p>",
+        "choices": [
+          {
+            "_id": "Q102-1-a",
+            "text": "Seconds",
+            "correct": true
+          },
+          {
+            "_id": "Q102-1-b",
+            "text": "Newtons",
+            "correct": false
+          },
+          {
+            "_id": "Q102-1-c",
+            "text": "Kilograms per second",
+            "correct": false
+          },
+          {
+            "_id": "Q102-1-d",
+            "text": "Meters",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q102-2",
+        "type": "TRUE_FALSE",
+        "title": "Higher Specific Impulse",
+        "points": 3,
+        "question": "<p>A higher specific impulse means an engine produces more thrust for the same propellant mass flow rate.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q102-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Thrust Equation",
+        "points": 3,
+        "question": "<p>Thrust equals the propellant mass flow rate times the effective exhaust ________.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "velocity",
+          "speed"
+        ]
+      },
+      {
+        "_id": "Q102-4",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Best Specific Impulse",
+        "points": 5,
+        "question": "<p>Which of these propellant choices gives the highest specific impulse?</p>",
+        "choices": [
+          {
+            "_id": "Q102-4-a",
+            "text": "Liquid hydrogen and liquid oxygen",
+            "correct": true
+          },
+          {
+            "_id": "Q102-4-b",
+            "text": "RP-1 kerosene and liquid oxygen",
+            "correct": false
+          },
+          {
+            "_id": "Q102-4-c",
+            "text": "A solid composite propellant",
+            "correct": false
+          },
+          {
+            "_id": "Q102-4-d",
+            "text": "Hydrazine monopropellant",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-10T16:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T20:00:00Z"
+    }
+  },
+  {
+    "_id": "Q103",
+    "course": "RS101",
+    "title": "Nozzle Design Checkpoint",
+    "description": "<p>A checkpoint on converging-diverging nozzles. Ask your instructor for the access code before you start.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "EXAMS",
+    "shuffleAnswers": true,
+    "timeLimit": 15,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": "NEVER",
+    "accessCode": "NOZZLE",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": true,
+    "dueDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "availableDate": {
+      "$date": "2026-11-23T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q103-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Choked Flow",
+        "points": 5,
+        "question": "<p>In a choked converging-diverging nozzle, where does the flow first reach Mach 1?</p>",
+        "choices": [
+          {
+            "_id": "Q103-1-a",
+            "text": "At the throat",
+            "correct": true
+          },
+          {
+            "_id": "Q103-1-b",
+            "text": "At the nozzle exit",
+            "correct": false
+          },
+          {
+            "_id": "Q103-1-c",
+            "text": "Inside the combustion chamber",
+            "correct": false
+          },
+          {
+            "_id": "Q103-1-d",
+            "text": "Halfway along the diverging section",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q103-2",
+        "type": "TRUE_FALSE",
+        "title": "Expansion Ratio",
+        "points": 5,
+        "question": "<p>A nozzle built for sea level usually has a smaller expansion ratio than one built for vacuum.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q103-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Nozzle Throat",
+        "points": 5,
+        "question": "<p>The narrowest part of a rocket nozzle is called the ________.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "throat",
+          "nozzle throat"
+        ]
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-18T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-22T21:00:00Z"
+    }
+  },
+  {
+    "_id": "Q104",
+    "course": "RS101",
+    "title": "Staging and Mass Ratios",
+    "description": "<p>Covers the rocket equation and why rockets drop stages. Opens after the winter break.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": "IMMEDIATELY",
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": {
+      "$date": "2027-01-30T04:59:00Z"
+    },
+    "availableDate": {
+      "$date": "2027-01-15T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q104-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Rocket Equation",
+        "points": 5,
+        "question": "<p>In the Tsiolkovsky rocket equation, delta-v is the effective exhaust velocity times what?</p>",
+        "choices": [
+          {
+            "_id": "Q104-1-a",
+            "text": "The natural log of the initial mass over the final mass",
+            "correct": true
+          },
+          {
+            "_id": "Q104-1-b",
+            "text": "The burn time squared",
+            "correct": false
+          },
+          {
+            "_id": "Q104-1-c",
+            "text": "The nozzle exit area",
+            "correct": false
+          },
+          {
+            "_id": "Q104-1-d",
+            "text": "The outside air pressure",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q104-2",
+        "type": "TRUE_FALSE",
+        "title": "Why Stage",
+        "points": 5,
+        "question": "<p>Staging helps because empty tanks and engines are dropped and no longer have to be accelerated.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q104-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Mass Ratio",
+        "points": 5,
+        "question": "<p>A rocket's fully fueled mass divided by its mass at burnout is called its ________ ratio.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "mass"
+        ]
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-20T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-24T19:00:00Z"
+    }
+  },
+  {
+    "_id": "Q105",
+    "course": "RS101",
+    "title": "Combustion Chamber Design",
+    "description": "<p>Injectors, chamber pressure and cooling. Still being written.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": "IMMEDIATELY",
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": null,
+    "availableDate": null,
+    "untilDate": null,
+    "published": false,
+    "questions": [
+      {
+        "_id": "Q105-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Injector",
+        "points": 5,
+        "question": "<p>What is the main job of the injector in a liquid rocket engine?</p>",
+        "choices": [
+          {
+            "_id": "Q105-1-a",
+            "text": "To atomize and mix the propellants",
+            "correct": true
+          },
+          {
+            "_id": "Q105-1-b",
+            "text": "To cool the nozzle exit",
+            "correct": false
+          },
+          {
+            "_id": "Q105-1-c",
+            "text": "To store the oxidizer",
+            "correct": false
+          },
+          {
+            "_id": "Q105-1-d",
+            "text": "To steer the rocket",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q105-2",
+        "type": "TRUE_FALSE",
+        "title": "Regenerative Cooling",
+        "points": 5,
+        "question": "<p>Regenerative cooling runs propellant through channels around the chamber before the propellant is burned.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-25T16:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-25T16:30:00Z"
+    }
+  },
+  {
+    "_id": "Q301",
+    "course": "RS103",
+    "title": "Spacecraft Subsystems",
+    "description": "<p>A practice quiz on the main spacecraft subsystems. You can take it up to 5 times.</p>",
+    "quizType": "PRACTICE_QUIZ",
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": false,
+    "timeLimit": 10,
+    "multipleAttempts": true,
+    "howManyAttempts": 5,
+    "showCorrectAnswers": "IMMEDIATELY",
+    "accessCode": "",
+    "oneQuestionAtATime": false,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "availableDate": {
+      "$date": "2026-11-16T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2027-02-01T04:59:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q301-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Attitude Control",
+        "points": 2,
+        "question": "<p>Which subsystem keeps a spacecraft pointed in the right direction?</p>",
+        "choices": [
+          {
+            "_id": "Q301-1-a",
+            "text": "Attitude determination and control",
+            "correct": true
+          },
+          {
+            "_id": "Q301-1-b",
+            "text": "Thermal control",
+            "correct": false
+          },
+          {
+            "_id": "Q301-1-c",
+            "text": "Telemetry, tracking and command",
+            "correct": false
+          },
+          {
+            "_id": "Q301-1-d",
+            "text": "Electrical power",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q301-2",
+        "type": "TRUE_FALSE",
+        "title": "Solar Power and Distance",
+        "points": 2,
+        "question": "<p>Solar arrays produce less power the farther a spacecraft is from the Sun.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q301-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Spacecraft Bus",
+        "points": 2,
+        "question": "<p>The part of a spacecraft that carries the subsystems supporting the payload is called the ________.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "bus",
+          "spacecraft bus"
+        ]
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-12T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T15:00:00Z"
+    }
+  },
+  {
+    "_id": "Q302",
+    "course": "RS103",
+    "title": "Thermal Control Exam",
+    "description": "<p>The thermal control exam. A webcam is required, and you get one attempt.</p>",
+    "quizType": "GRADED_QUIZ",
+    "assignmentGroup": "EXAMS",
+    "shuffleAnswers": true,
+    "timeLimit": 45,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": "AFTER_DUE_DATE",
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": true,
+    "lockQuestionsAfterAnswering": true,
+    "dueDate": {
+      "$date": "2027-01-15T22:00:00Z"
+    },
+    "availableDate": {
+      "$date": "2027-01-15T14:00:00Z"
+    },
+    "untilDate": {
+      "$date": "2027-01-15T22:00:00Z"
+    },
+    "published": true,
+    "questions": [
+      {
+        "_id": "Q302-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Radiators",
+        "points": 5,
+        "question": "<p>How does a spacecraft radiator get rid of waste heat?</p>",
+        "choices": [
+          {
+            "_id": "Q302-1-a",
+            "text": "By emitting infrared radiation into space",
+            "correct": true
+          },
+          {
+            "_id": "Q302-1-b",
+            "text": "By convection to the surrounding air",
+            "correct": false
+          },
+          {
+            "_id": "Q302-1-c",
+            "text": "By conduction into the vacuum around it",
+            "correct": false
+          },
+          {
+            "_id": "Q302-1-d",
+            "text": "By absorbing sunlight",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q302-2",
+        "type": "TRUE_FALSE",
+        "title": "Multi-Layer Insulation",
+        "points": 5,
+        "question": "<p>Multi-layer insulation (MLI) blankets reduce heat transfer by radiation.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": []
+      },
+      {
+        "_id": "Q302-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Heat Pipes",
+        "points": 5,
+        "question": "<p>A sealed tube that moves heat by evaporating and condensing a working fluid is called a heat ________.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "possibleAnswers": [
+          "pipe"
+        ]
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-19T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T15:00:00Z"
+    }
+  }
+]

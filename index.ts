@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
 import session from "express-session";
+import MongoStore from "connect-mongo";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
 import Lab6 from "./Lab6/index";
@@ -12,6 +13,8 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import AttemptRoutes from "./Kambaz/Attempts/routes";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
@@ -27,6 +30,7 @@ const sessionOptions = {
   secret: process.env.SESSION_SECRET || "kambaz",
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({ client: mongoose.connection.getClient() }),
 };
 if (process.env.SERVER_ENV !== "development") {
   sessionOptions.proxy = true;
@@ -42,7 +46,21 @@ CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app);
 EnrollmentRoutes(app);
+QuizRoutes(app);
+AttemptRoutes(app);
 Lab5(app);
 Lab6(app);
 Hello(app);
+app.use((err, req, res, next) => {
+  const badRequest =
+    err.status === 400 ||
+    err.name === "ValidationError" ||
+    err.name === "CastError";
+  if (!badRequest) {
+    console.error(err);
+  }
+  res
+    .status(badRequest ? 400 : 500)
+    .json({ message: badRequest ? err.message : "Something went wrong" });
+});
 app.listen(process.env.PORT || 4000);

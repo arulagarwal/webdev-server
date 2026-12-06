@@ -4,6 +4,9 @@ export default function ModulesDao() {
   function findModulesForCourse(courseId) {
     return model.find({ course: courseId });
   }
+  function findModuleById(moduleId) {
+    return model.findById(moduleId);
+  }
   function createModule(module) {
     const newModule = { ...module, _id: uuidv4() };
     return model.create(newModule);
@@ -15,7 +18,7 @@ export default function ModulesDao() {
     return model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
   }
   return {
-    findModulesForCourse, createModule,
+    findModulesForCourse, findModuleById, createModule,
     deleteModule, updateModule,
   };
 }
